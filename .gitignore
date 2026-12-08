@@ -1,5 +1,6 @@
 # Generated files by hugo
 site/public/
+site/public-cloudflare-pages/
 site/resources/_gen/
 site/assets/jsconfig.json
 site/hugo_stats.json

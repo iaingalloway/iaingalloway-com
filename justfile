@@ -15,4 +15,4 @@ preview:
     cd site && HUGO_ENV=production hugo --gc --minify -D
 
 clean:
-    rm -rf -- site/public
+    rm -rf -- site/public site/public-cloudflare-pages

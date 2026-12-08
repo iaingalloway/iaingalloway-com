@@ -7,6 +7,9 @@
 {{- end }}
 
 /admin/*
+{{- if eq (os.Getenv "HUGO_CLOUDFLARE_PAGES") "1" }}
+	! Content-Security-Policy
+{{- end }}
 	Content-Security-Policy: {{ range $index, $directive := hugo.Data.netlify.headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ with $directive.admin_sources }}{{ delimit . " " }}{{ else }}{{ delimit $directive.sources " " }}{{ end }}{{ end }}
 
 {{ $wellKnown.path }}
