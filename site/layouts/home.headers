@@ -1,16 +1,15 @@
-{{- $global := index (where hugo.Data.netlify.headers.headers "path" "/*") 0 -}}
-{{- $wellKnown := index (where hugo.Data.netlify.headers.headers "path" "/.well-known/nostr.json") 0 -}}
+{{- $headers := hugo.Data.http.headers -}}
+{{- $global := index (where $headers.headers "path" "/*") 0 -}}
+{{- $wellKnown := index (where $headers.headers "path" "/.well-known/nostr.json") 0 -}}
 /*
-	Content-Security-Policy: {{ range $index, $directive := hugo.Data.netlify.headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ delimit $directive.sources " " }}{{ end }}
+	Content-Security-Policy: {{ range $index, $directive := $headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ delimit $directive.sources " " }}{{ end }}
 {{- range $name, $value := $global.values }}
 	{{ $name }}: {{ $value }}
 {{- end }}
 
 /admin/*
-{{- if eq (os.Getenv "HUGO_CLOUDFLARE_PAGES") "1" }}
 	! Content-Security-Policy
-{{- end }}
-	Content-Security-Policy: {{ range $index, $directive := hugo.Data.netlify.headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ with $directive.admin_sources }}{{ delimit . " " }}{{ else }}{{ delimit $directive.sources " " }}{{ end }}{{ end }}
+	Content-Security-Policy: {{ range $index, $directive := $headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ with $directive.admin_sources }}{{ delimit . " " }}{{ else }}{{ delimit $directive.sources " " }}{{ end }}{{ end }}
 
 {{ $wellKnown.path }}
 {{- range $name, $value := $wellKnown.values }}

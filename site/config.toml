@@ -12,13 +12,13 @@ disableKinds = ["taxonomy", "term"]
   keywords = ["Iain Galloway", "software engineer", "musician"]
   robots = "index, follow"
 
-[mediaTypes."text/netlify-headers"]
+[mediaTypes."text/http-headers"]
   suffixes = [""]
 
 [outputFormats.headers]
   baseName = "_headers"
   isPlainText = true
-  mediaType = "text/netlify-headers"
+  mediaType = "text/http-headers"
   notAlternative = true
   root = true
 
