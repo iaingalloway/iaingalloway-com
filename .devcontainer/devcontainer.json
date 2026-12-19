@@ -1,6 +1,13 @@
  {
   "name": "iaingalloway com devcontainer",
   "image": "ghcr.io/iaingalloway/devcontainers/hugo:1.5.76",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "kirozen.wordcounter"
+      ]
+    }
+  },
   "runArgs": [
     "--name",
     "iaingalloway-com-devcontainer",
