@@ -20,7 +20,7 @@ links:
     icon: linkedin
     style: "background: linear-gradient(110deg, #0a66c2 0%, #0a66c2 33%, #56a5b9 100%);"
   - text: Bluesky
-    href: https://bsky.app/profile/iaingalloway.bsky.social
+    href: https://bsky.app/profile/iaingalloway.com
     icon: bluesky
     style: "background: linear-gradient(110deg, #1d9bf0 0%, #1d9bf0 33%, #7cc3e9 100%);"
 ---
