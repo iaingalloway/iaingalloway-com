@@ -264,7 +264,7 @@ article.home {
     opacity: 0.8;
   }
 
-  article.home a svg {
+  a svg {
     height: 1em;
     display: inline;
     vertical-align: baseline;
@@ -274,8 +274,10 @@ article.home {
   @supports (height: 1cap) {
     article.home a svg {
       height: 1.25rem;
-      vertical-align: calc(0.5cap - 0.5em);
+    }
 
+    a svg {
+      vertical-align: calc(0.5cap - 0.5em);
     }
   }
 
