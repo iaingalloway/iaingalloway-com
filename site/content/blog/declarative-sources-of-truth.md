@@ -28,7 +28,7 @@ Imagine this scenario - a real-world example from a client of mine:
 
 The delays and errors are not due to any engineering need, but due to a fragmented process of approvals and manual interventions. In particular, when decisions are made about a system far (in time or across organisational boundaries) from the people who will implement them, we observe that a) the people making decisions make poorer decisions, and b) the people implementing decisions make more errors - in both cases due to a lack of immediate context and feedback.
 
-Software engineering has developed practices that remove most of these delays and errors. They are usually described in technical terms, but the reasons they work are mostly about governance.
+Software engineering has developed practices that try to address problems like this.
 
 ## What "as code" means
 
@@ -38,7 +38,7 @@ Software then reads the files and makes the real systems match them. If the file
 
 ## A source of truth makes the current state readable
 
-In the scenario above, nobody involved could easily look up how the firewall was actually configured. The spreadsheet described a change, but didn't show the state it was changing. The senior engineers were asked to approve a change to a system they could not see.
+At my client above, nobody involved could easily look up how the firewall was actually configured. The spreadsheets they emailed around described a change, but didn't show the state it was changing. The senior engineers were asked to approve a change to a system they could not see.
 
 When the files drive the system, reading the files tells you what is true now. Engineers call this a "source of truth". It differs from a "system of record", such as a spreadsheet of firewall rules or a register of who has access to what. A system of record **describes** reality and depends on someone keeping it up to date, so it drifts. A source of truth **determines** reality: changing it is how the system changes, so it cannot fall behind.
 
@@ -60,7 +60,7 @@ Because the configuration is text, a proposed change can be shown exactly. A "di
 
 Anyone who has read an amending bill will recognise the form. A bill does not restate the whole statute; it says "in section 4, for 'seven' substitute 'three'". The amendment is precise, and its effect on the statute book is unambiguous.
 
-In most engineering teams, a diff is proposed through a "pull request": a request to make this exact change, open for review. Reviewers see what will happen, not a summary written by someone else. Discussion takes place beside the change. Automated checks run against it, catching errors such as a malformed address before any person reviews it. When reviewers approve, the pull request records who approved what, and when.
+In most engineering teams, a diff is proposed through a "pull request" - a self-contained, reviewable, approvable unit of change. Reviewers see what will happen, not a summary written by someone else. Discussion takes place beside the change. Automated checks run against it, catching errors such as a malformed address before any person reviews it. When reviewers approve, the pull request records who approved what, and when.
 
 Rules can also determine who must review a change. A change to the firewall configuration can automatically require approval from the security team, without anyone needing to know who to email.
 
@@ -70,7 +70,7 @@ I have seen this encourage stakeholders to take part in decisions. On one projec
 
 Once a pull request is approved and accepted, software applies the change. Nobody retypes it into another system, nobody clicks around an admin interface, nobody emails anybody to tell them to do something. What was approved is exactly what happens.
 
-Applied to the scenario at the start of this post: the engineer opens a pull request adding the new firewall rule. Automated checks confirm it is well formed. The infrastructure and security teams are asked to review it. They read the exact change, ask any questions in the pull request, and approve it. The change is applied within minutes, and the engineer can test it the same day. If the test reveals a problem, the fix is another small pull request.
+In the environment I built for my client, a stakeholder could open a pull request adding the new firewall rule. Automated checks would confirm it is well formed. The infrastructure and security teams were asked to review it. They could see the exact change, ask any questions directly alongside it, and approve it. The change was applied within minutes, and engineers could test it immediately.
 
 Three working weeks become an hour. The engineering work is the same - the governance is different.
 
