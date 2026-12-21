@@ -1,5 +1,12 @@
 {{ define "og-description" }}{{ .Params.tagline }}{{ end }}
 
+{{ define "head" }}
+  <link rel="me" href="https://bsky.brid.gy/ap/did:plc:wbix2u4qtbjwxxii2askbbwy">
+  {{ range .Params.links }}
+    {{ if strings.HasPrefix .href "https://" }}<link rel="me" href="{{ .href }}">{{ end }}
+  {{ end }}
+{{ end }}
+
 {{ define "main" }}
   <article class="home">
     <img src="{{ "/img/author.png" | relURL }}" alt="Iain Galloway" width="150" height="150">
