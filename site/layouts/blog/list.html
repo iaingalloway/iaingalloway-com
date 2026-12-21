@@ -7,6 +7,9 @@
 
   <header>
     <h1>{{ .Title }}</h1>
+    {{ with .OutputFormats.Get "rss" }}
+      <a href="{{ .RelPermalink }}">{{ partial "icon" "rss" }} Subscribe via RSS</a>
+    {{ end }}
   </header>
 
   {{ with .Content }}<section>{{ . }}</section>{{ end }}

@@ -272,7 +272,7 @@ article.home {
   }
 
   @supports (height: 1cap) {
-    article.home a svg {
+    a svg {
       height: 1.25rem;
     }
 
@@ -281,7 +281,7 @@ article.home {
     }
   }
 
-  article.home a path {
+  a path {
     fill: currentColor;
   }
 

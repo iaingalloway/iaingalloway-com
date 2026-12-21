@@ -9,10 +9,13 @@
   <meta property="og:description" content="{{ block "og-description" . }}{{ .Description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ "/img/author.png" | absURL }}">
-  {{ $css := resources.Get "css/main.css" }}
+  {{ $css := resources.Get "css/main.css" | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {{ if .IsHome }}<link rel="canonical" href="{{ .Site.BaseURL }}">{{ else }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}">
+  {{ end }}
 </head>
 <body>
   <main>
