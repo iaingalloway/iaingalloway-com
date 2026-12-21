@@ -38,7 +38,6 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   padding: 2rem 1.5rem;
-  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -63,8 +62,7 @@ main {
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
-  line-height: 1.2;
-  margin: 0;
+  line-height: 1.25;
 }
 
   h1 {
@@ -72,11 +70,11 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   h2 {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 
   h3 {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
   }
 
 article * + * {
@@ -193,7 +191,6 @@ header {
   header span {
     font-size: 0.875rem;
     color: var(--text-secondary);
-    margin-top: 0.5rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -256,7 +253,6 @@ article {
     font-weight: 400;
     font-size: 1.125rem;
     line-height: 1.125rem;
-    text-decoration: none;
     text-align: center;
     transition: opacity 0.2s ease;
   }
@@ -276,9 +272,6 @@ article {
   @supports (height: 1cap) {
     a svg {
       height: 1.25rem;
-    }
-
-    a svg {
       vertical-align: calc(0.5cap - 0.5em);
     }
   }
