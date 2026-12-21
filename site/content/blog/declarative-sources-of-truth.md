@@ -38,7 +38,7 @@ Software then reads the files and makes the real systems match them. If the file
 
 ## A source of truth makes the current state readable
 
-At my client above, nobody involved could easily look up how the firewall was actually configured. The spreadsheets they emailed around described a change, but didn't show the state it was changing. The senior engineers were asked to approve a change to a system they could not see.
+At my client above, nobody involved could easily look up how the firewall was actually configured. The spreadsheets they emailed around described a change, but didn't show the state it was changing. Stakeholders were asked to approve a change to a system they could not see.
 
 When the files drive the system, reading the files tells you what is true now. Engineers call this a "source of truth". It differs from a "system of record", such as a spreadsheet of firewall rules or a register of who has access to what. A system of record **describes** reality and depends on someone keeping it up to date, so it drifts. A source of truth **determines** reality: changing it is how the system changes, so it cannot fall behind.
 
@@ -60,11 +60,11 @@ Because the configuration is text, a proposed change can be shown exactly. A "di
 
 Anyone who has read an amending bill will recognise the form. A bill does not restate the whole statute; it says "in section 4, for 'seven' substitute 'three'". The amendment is precise, and its effect on the statute book is unambiguous.
 
-In most engineering teams, a diff is proposed through a "pull request" - a self-contained, reviewable, approvable unit of change. Reviewers see what will happen, not a summary written by someone else. Discussion takes place beside the change. Automated checks run against it, catching errors such as a malformed address before any person reviews it. When reviewers approve, the pull request records who approved what, and when.
+In most engineering teams, a diff is proposed through a "pull request" - a self-contained, reviewable, approvable unit of change. Reviewers see what will happen rather than a summary written by someone else in an email or a ticketing system. Discussion takes place directly beside the change. Automated checks run against it, catching errors such as a malformed address before any person reviews it. When reviewers approve, the pull request records who approved what, and when.
 
 Rules can also determine who must review a change. A change to the firewall configuration can automatically require approval from the security team, without anyone needing to know who to email.
 
-I have seen this encourage stakeholders to take part in decisions. On one project, operations managers who had never been involved in infrastructure changes started reviewing them, because they could see exactly what was being proposed and ask questions about it. People make better decisions when they are empowered to participate.
+I have seen this encourage stakeholders to take part in decisions. On one project, operations managers who had never been involved in technical changes started reviewing them, because they could see exactly what was being proposed and ask questions about it. People make better decisions when they are empowered to participate.
 
 ## Approving the change carries it out
 
