@@ -79,24 +79,27 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.1rem;
   }
 
-p {
-  margin-bottom: 1rem;
+article * + * {
+  margin-top: 1rem;
 }
 
-:is(h1, h2, h3, h4, h5, h6) + p {
-  margin-top: 1rem;
+article :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+article :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.5rem;
+}
+
+article li + li {
+  margin-top: 0.25rem;
 }
 
 blockquote {
   border-left: 0.25rem solid var(--accent);
   color: var(--text-secondary);
-  margin: 0 0 1rem;
   padding-left: 1rem;
 }
-
-  blockquote p:last-child {
-    margin-bottom: 0;
-  }
 
   @media (prefers-color-scheme: dark) {
     blockquote {
@@ -134,7 +137,6 @@ pre {
   padding: 1rem;
   border-radius: 0.5rem;
   overflow-x: auto;
-  margin-bottom: 1rem;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -182,12 +184,7 @@ code {
 
 ul, ol {
   margin-left: 1.5rem;
-  margin-bottom: 1rem;
 }
-
-  li {
-    margin-bottom: 0.5rem;
-  }
 
 header {
   margin-bottom: 0.75rem;
@@ -213,7 +210,8 @@ article {
   margin-bottom: 2rem;
 }
 
-article.home {
+.home {
+  margin-bottom: 2rem;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -221,18 +219,18 @@ article.home {
   justify-content: center;
 }
 
-  article.home h2 {
+  .home h2 {
     font-weight: 400;
     color: var(--text-secondary);
   }
 
   @media (prefers-color-scheme: dark) {
-    article.home h2 {
+    .home h2 {
       color: var(--text-secondary-dark);
     }
   }
 
-  article.home nav {
+  .home nav {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -240,7 +238,7 @@ article.home {
     margin-top: 1rem;
   }
 
-  article.home img {
+  .home img {
     display: block;
     width: 144px;
     height: 144px;
@@ -248,7 +246,7 @@ article.home {
     margin: 0 auto 0.5rem;
   }
 
-  article.home a {
+  .home a {
     display: block;
     padding: 0.75rem 6rem;
     width: 100%;
@@ -263,7 +261,7 @@ article.home {
     transition: opacity 0.2s ease;
   }
 
-  article.home a:hover {
+  .home a:hover {
     text-decoration: none;
     opacity: 0.8;
   }
@@ -295,10 +293,6 @@ footer {
   color: var(--text-secondary);
   padding-top: 1rem;
 }
-
-  footer p {
-    margin-bottom: 0;
-  }
 
   @media (prefers-color-scheme: dark) {
     footer {

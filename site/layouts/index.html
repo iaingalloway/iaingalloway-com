@@ -8,7 +8,7 @@
 {{ end }}
 
 {{ define "main" }}
-  <article class="home">
+  <div class="home">
     <img src="{{ "/img/author.png" | relURL }}" alt="Iain Galloway" width="150" height="150">
     <header>
       <h1>{{ .Params.author }}</h1>
@@ -25,5 +25,5 @@
         </a>
       {{ end }}
     </nav>
-  </article>
+  </div>
 {{ end }}
