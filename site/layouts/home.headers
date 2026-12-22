@@ -1,17 +1,14 @@
 {{- $headers := hugo.Data.http.headers -}}
-{{- $global := index (where $headers.headers "path" "/*") 0 -}}
-{{- $wellKnown := index (where $headers.headers "path" "/.well-known/nostr.json") 0 -}}
-/*
+{{ range $headers.headers -}}
+{{ .path }}
+{{- if eq .path "/*" }}
 	Content-Security-Policy: {{ range $index, $directive := $headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ delimit $directive.sources " " }}{{ end }}
-{{- range $name, $value := $global.values }}
+{{- end }}
+{{- range $name, $value := .values }}
 	{{ $name }}: {{ $value }}
 {{- end }}
 
+{{ end -}}
 /admin/*
 	! Content-Security-Policy
 	Content-Security-Policy: {{ range $index, $directive := $headers.csp.directives }}{{ if $index }}; {{ end }}{{ $directive.name }} {{ with $directive.admin_sources }}{{ delimit . " " }}{{ else }}{{ delimit $directive.sources " " }}{{ end }}{{ end }}
-
-{{ $wellKnown.path }}
-{{- range $name, $value := $wellKnown.values }}
-	{{ $name }}: {{ $value }}
-{{- end }}
