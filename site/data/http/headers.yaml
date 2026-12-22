@@ -91,3 +91,6 @@ headers:
   - path: /.well-known/nostr.json
     values:
       Access-Control-Allow-Origin: "*"
+  - path: /.well-known/atproto-did
+    values:
+      Content-Type: text/plain; charset=utf-8
